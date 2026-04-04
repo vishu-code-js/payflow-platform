@@ -3,6 +3,8 @@ const cors = require('cors');
 require('dotenv').config();
 const connectDB = require('./config/connectDB');
 const authRoute = require('./routes/authRoute');
+const testRoute = require('./routes/testRoute');
+const paymentRoute = require('./routes/paymentRoute');
 
 
 const app = express();
@@ -15,6 +17,8 @@ app.get('/', (req, res) => {
 });
 
 app.use('/api/auth', authRoute);
+app.use('/api', testRoute);
+app.use('/api/payments', paymentRoute);
 
 const PORT = process.env.DEVELOPMENT_PORT || 5000;
 
