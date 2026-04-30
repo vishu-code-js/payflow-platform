@@ -5,10 +5,12 @@ const connectDB = require('./config/connectDB');
 const authRoute = require('./routes/authRoute');
 const testRoute = require('./routes/testRoute');
 const paymentRoute = require('./routes/paymentRoute');
+const webhookRoute = require('./routes/webhookRoutes');
 
 
 const app = express();
 
+app.use('/api/webhook', express.raw({ type: 'application/json' }), webhookRoute);
 app.use(cors());
 app.use(express.json());
 

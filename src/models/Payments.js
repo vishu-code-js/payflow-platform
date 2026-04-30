@@ -27,7 +27,9 @@ const paymentSchema = new mongoose.Schema({
     createdAt: {
         type: Date,
         default: Date.now
-    }
+    },
+    razorpayOrderId: String,
+    razorpayPaymentId: String,
 });
 
 module.exports = mongoose.model('Payment', paymentSchema);
